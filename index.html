@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandhiya C - UI/UX Designer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --dark: #1e1b4b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .animated-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            top: 50%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent);
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-50px, 50px) scale(0.9);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.6s ease-out;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: white;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .education-grid, .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 4px solid white;
+        }
+
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .timeline-item:last-child:after {
+            display: none;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .project-card:hover:before {
+            animation: shine 1.5s;
+        }
+
+        @keyframes shine {
+            0% {
+                top: -50%;
+                right: -50%;
+            }
+            100% {
+                top: 150%;
+                right: 150%;
+            }
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span:before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 3em;
+            }
+
+            .hero-content .tagline {
+                font-size: 1.3em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .education-grid, .cert-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="floating-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">SC</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SANDHIYA C</h1>
+            <p class="tagline">UI/UX Designer & Developer</p>
+            <p class="subtitle">Crafting beautiful digital experiences with innovative problem-solving and user-centered design</p>
+            <div class="contact-buttons">
+                <a href="mailto:sandhyachinnasamy419@gmail.com" class="btn btn-primary">Get In Touch</a>
+                <a href="tel:+919345563898" class="btn btn-secondary">Call Me</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="glass-card">
+                <p style="font-size: 1.2em; line-height: 1.8; text-align: center;">
+                    Aspiring IT professional with a passion for creating intuitive and visually stunning user experiences. 
+                    I combine technical expertise with creative design thinking to build solutions that users love. 
+                    Currently pursuing my degree while continuously enhancing my knowledge in UI/UX design and development.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="glass-card">
+                <h3 style="font-size: 1.5em; margin-bottom: 20px;">Core Competencies</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">Quick Learner</div>
+                    <div class="skill-card">Problem Solving</div>
+                    <div class="skill-card">Adaptability</div>
+                    <div class="skill-card">User Research</div>
+                    <div class="skill-card">Wireframing</div>
+                    <div class="skill-card">Prototyping</div>
+                </div>
+            </div>
+
+            <div class="tech-tags" style="margin-top: 40px; justify-content: center;">
+                <div class="tech-tag">Java</div>
+                <div class="tech-tag">Python</div>
+                <div class="tech-tag">HTML</div>
+                <div class="tech-tag">SQL</div>
+                <div class="tech-tag">MySQL</div>
+                <div class="tech-tag">Visual Studio</div>
+                <div class="tech-tag">Eclipse</div>
+                <div class="tech-tag">Power BI</div>
+                <div class="tech-tag">MS Office</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Project</h2>
+            <div class="project-card">
+                <h3 style="font-size: 2em; margin-bottom: 15px;">Online Gift Customization Application</h3>
+                <p style="color: var(--secondary); font-weight: 600; margin-bottom: 20px;">ONGOING PROJECT</p>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    A web-based platform for personalized gift design featuring real-time preview capabilities. 
+                    This project demonstrates my ability to create user-friendly interfaces that combine 
+                    functionality with delightful user experiences.
+                </p>
+                <div class="tech-tags">
+                    <div class="tech-tag">Web Development</div>
+                    <div class="tech-tag">Real-time Preview</div>
+                    <div class="tech-tag">User Interface Design</div>
+                    <div class="tech-tag">Customization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="glass-card">
+                <div class="timeline-item">
+                    <h3 style="font-size: 1.5em; margin-bottom: 10px;">B.Sc. Information Technology</h3>
+                    <p style="opacity: 0.9; margin-bottom: 5px;">Nallamuthu Gounder Mahalingam College</p>
+                    <p style="opacity: 0.8;">Affiliated to Bharathiyar University, Coimbatore</p>
+                    <p style="color: var(--secondary); font-weight: 600; margin-top: 10px;">2023 - 2026</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 style="font-size: 1.5em; margin-bottom: 10px;">Higher Secondary Certificate (HSC)</h3>
+                    <p style="opacity: 0.9; margin-bottom: 5px;">Lourde Matha Convent Matriculation Higher Secondary School</p>
+                    <p style="opacity: 0.8;">Bodipatti, Udumalpet</p>
+                    <p style="color: var(--secondary); font-weight: 600; margin-top: 10px;">2022 - 2023</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 style="font-size: 1.5em; margin-bottom: 10px;">Secondary School Leaving Certificate (SSLC)</h3>
+                    <p style="opacity: 0.9; margin-bottom: 5px;">Lourde Matha Convent Matriculation Higher Secondary School</p>
+                    <p style="opacity: 0.8;">Bodipatti, Udumalpet</p>
+                    <p style="color: var(--secondary); font-weight: 600; margin-top: 10px;">2020 - 2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="glass-card">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px; color: var(--secondary);">R Programming Training</h3>
+                    <p style="margin-bottom: 10px;">Spoken Tutorial Project, IIT Bombay</p>
+                    <p style="opacity: 0.9;">Organized at Nallamuthu Gounder Mahalingam College</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px; color: var(--secondary);">30 Days MasterClass in AI</h3>
+                    <p style="margin-bottom: 10px;">NoviTech R&D Private Limited</p>
+                    <p style="opacity: 0.9;">July 18 - August 17, 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="glass-card" style="text-align: center;">
+                <p style="font-size: 1.2em; margin-bottom: 30px;">
+                    I'm always excited to collaborate on innovative projects and explore new opportunities!
+                </p>
+                <div class="contact-buttons">
+                    <a href="mailto:sandhyachinnasamy419@gmail.com" class="btn btn-primary">Email Me</a>
+                    <a href="tel:+919345563898" class="btn btn-secondary">Call Now</a>
+                </div>
+                <p style="margin-top: 30px; opacity: 0.9;">
+                    📍 Udumalpet, Tamil Nadu<br>
+                    🗣️ English, Tamil
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sandhiya C. Designed with passion ✨</p>
+    </footer>
+</body>
+</html>
